@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Diary ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #040406; }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        .page-active { opacity: 1; transform: scale(1); pointer-events: auto; transition: all 0.4s ease-in-out; }
+        .page-hidden { opacity: 0; transform: scale(0.96) translateY(8px); pointer-events: none; position: absolute; inset: 0; }
+    </style>
+</head>
+<body class="min-h-screen text-zinc-300 flex items-center justify-center p-4 relative overflow-x-hidden">
+
+    <div class="absolute top-[-20%] left-[-20%] w-[60vw] h-[60vw] bg-pink-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute bottom-[-20%] right-[-20%] w-[60vw] h-[60vw] bg-purple-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <!-- 1. SAFE ENTRY GATE (ANTI-PHISHING SCREEN) -->
+    <div id="lock-screen" class="w-full max-w-sm bg-zinc-950 border border-zinc-900 p-8 rounded-3xl shadow-2xl text-center z-50 transition-all duration-500">
+        <div class="w-14 h-14 bg-gradient-to-tr from-pink-500/10 to-rose-500/10 border border-pink-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-pink-400 text-lg shadow-md shadow-pink-500/5">
+            <i class="fa-solid fa-heart animate-pulse"></i>
+        </div>
+        <h2 class="text-lg font-extrabold text-white tracking-tight mb-1">Welcome Reshma</h2>
+        <p class="text-xs text-zinc-500 mb-6 font-medium">Enter your special key token to view the interactive memory book.</p>
+        
+        <form id="lock-form" class="space-y-4">
+            <input type="text" id="secret-pass" placeholder="Enter special key..." required class="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-center font-bold tracking-widest text-white focus:outline-none focus:border-pink-500 transition-all placeholder-zinc-600">
+            <button type="submit" class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest cursor-pointer shadow-lg">
+                Open Diary <i class="fa-solid fa-book-open ml-1 text-[10px]"></i>
+            </button>
+        </form>
+        <p class="text-[10px] text-zinc-600 mt-5 font-bold uppercase tracking-wider">Hint: Key is Reshma@123</p>
+    </div>
+
+    <!-- 2. VIRTUAL DIARY LAYOUT -->
+    <div id="notebook-container" class="hidden w-full max-w-lg bg-zinc-950 border border-zinc-900 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[510px]">
+        <div class="absolute left-6 top-0 bottom-0 w-[1px] bg-rose-500/20"></div>
+        <div class="absolute left-2 top-10 flex flex-col gap-6 opacity-40">
+            <div class="w-2 h-2 bg-zinc-900 rounded-full border border-zinc-800"></div>
+            <div class="w-2 h-2 bg-zinc-900 rounded-full border border-zinc-800"></div>
+            <div class="w-2 h-2 bg-zinc-900 rounded-full border border-zinc-800"></div>
+        </div>
+
+        <div class="flex justify-between items-center pl-6 pb-4 border-b border-zinc-900/60 mb-6">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-600">Page <span id="current-page-num">1</span> of 4</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-600">Special Note ✨</span>
+        </div>
+
+        <div class="relative flex-grow pl-6 min-h-[310px]">
+            <!-- PAGE 1 -->
+            <div id="page-1" class="page-active space-y-4">
+                <h3 class="handwritten text-3xl text-pink-400 font-bold mb-2">Hello Reshma ,</h3>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">I know ki unexpectedly message dekhi kari tui panic or nervous feel karuthibu and for that I apologize,but the reason behind it .... </p>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">Ita e ki - I wanna to say one thing to you and I hope ki pura padhbu .</p>
+                <p class="handwritten text-3xl text-rose-400 font-bold text-center bg-rose-500/5 py-4 border border-rose-500/10 rounded-2xl mt-4">"You are my crush since class 6th."</p>
+            </div>
+
+            <!-- PAGE 2 -->
+            <div id="page-2" class="page-hidden space-y-4">
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">Dekh yarr mote bhi mor future ke dekhbar achhe au mui kebhe na chehe ki just for my emotions and feelings mor kam re kichhi affect padu au that's why mui eberu tote mor thinking au understanding tor nu kahinauchhe .</p>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">Januchhe ki Amar hete friendship na na hete relation na na hete tui mote na jani bele tk little insecure feel heba decision nebar lagi.</p>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">But life tor e mui kebhe jane ke force na kare tui jen decision nebu i agree 'cause Tor bhi kichhi choice thiba may be tui relation re bhi thibu kimba dar laguthiba .... </p>
+            </div>
+
+            <!-- PAGE 3 -->
+            <div id="page-3" class="page-hidden space-y-4">
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">Ita bhi hei pare ki distrub hebar lagi na chahuthibu anything that can be happen but once I said - mui tote kete bele bhi force karbar lagi na chehe bar decision nebar lagi and I respect to your all decisions.</p>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">Au gute katha , tote laguthiba ki i sabu kam kale log bigdi jesan kimba takar career re affect padsi au mui agree bhi karsi but In my point of view..</p>
+                <div class="bg-gradient-to-r from-purple-950/30 to-pink-950/30 border border-purple-500/20 p-4 rounded-xl my-2">
+                    <p class="text-purple-400 text-[11px] font-bold uppercase mb-1">Perspective</p>
+                    <p class="text-zinc-200 text-xs italic font-medium leading-relaxed">"Love is not just an exchange of happiness and sadness. It is about how much you help someone grow, support their journey, and encourage them to reach greater heights in life."</p>
+                </div>
+            </div>
+
+            <!-- PAGE 4 -->
+            <div id="page-4" class="page-hidden space-y-4">
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">That's the reason mui kebhe bhi mor happiness lagi tor use na kare for example:- ahade most of the people jenta chats au call or v call re just for their own happiness duhe duhikar use karsan.</p>
+                <p class="text-zinc-300 text-sm leading-relaxed font-medium">But in the end - your life , your decision and I agree with your all words and I hope you will think about it and you can take time for this . These are my thoughts , thinking and feelings since class 6th baki mui kahineli choice tor ee.. 😄</p>
+                <p class="text-zinc-300 text-xs text-zinc-500 pt-2">Etki jinis pare i know ki mote judge karbu baki mor all thoughts au thinking 4years ra kichhi page re ta express kari na pare jete important e sete kahebar ke try karichhe .</p>
+                <p class="handwritten text-3xl text-pink-400 font-bold text-right mt-4">Thankyou ⭐</p>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center pl-6 pt-4 border-t border-zinc-900/60 mt-6">
+            <button id="prev-btn" class="bg-zinc-900 text-zinc-500 text-xs font-bold px-4 py-2 rounded-xl border border-zinc-800 opacity-50 pointer-events-none transition-all">Prev</button>
+            <div class="flex gap-1.5" id="indicators">
+                <div class="w-1.5 h-1.5 rounded-full bg-pink-500"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+            </div>
+            <button id="next-btn" class="bg-gradient-to-r from-pink-600 to-rose-600 text-white text-xs font-bold px-5 py-2 rounded-xl shadow-md transition-all">Next</button>
+        </div>
+    </div>
+
+    <!-- 3. JAVASCRIPT CONTROLLER -->
+    <script>
+        const lockScreen = document.getElementById('lock-screen');
+        const lockForm = document.getElementById('lock-form');
+        const secretPass = document.getElementById('secret-pass');
+        const notebookContainer = document.getElementById('notebook-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentPageNum = document.getElementById('current-page-num');
+        const dots = document.getElementById('indicators').children;
+
+        const correctKey = "Reshma@123";
+        let page = 1;
+
+        lockForm.onsubmit = (e) => {
+            e.preventDefault();
+            if (secretPass.value === correctKey) {
+                lockScreen.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    notebookContainer.classList.remove('hidden');
+                }, 400);
+            } else {
+                alert("Wrong Code Token! ❌");
+                secretPass.value = "";
+            }
+        };
+
+        function render() {
+            for (let i = 1; i <= 4; i++) {
+                const p = document.getElementById(`page-${i}`);
+                if (i === page) {
+                    p.classList.remove('page-hidden');
+                    p.classList.add('page-active');
+                    dots[i-1].className = "w-1.5 h-1.5 rounded-full bg-pink-500 transition-all";
+                } else {
+                    p.classList.remove('page-active');
+                    p.classList.add('page-hidden');
+                    dots[i-1].className = "w-1.5 h-1.5 rounded-full bg-zinc-800 transition-all";
+                }
+            }
+            currentPageNum.textContent = page;
+            if (page === 1) prevBtn.classList.add('opacity-50', 'pointer-events-none');
+            else prevBtn.classList.remove('opacity-50', 'pointer-events-none');
+            
+            if (page === 4) nextBtn.textContent = "Close Note";
+            else nextBtn.textContent = "Next";
+        }
+
+        nextBtn.onclick = () => {
+            if (page < 4) { page++; render(); }
+            else { alert("Thank you for reading! ✨"); location.reload(); }
+        };
+        prevBtn.onclick = () => { if (page > 1) { page--; render(); } };
+    </script>
+</body>
+</html>
